@@ -1,9 +1,10 @@
 var calendar = {
    tbl: null,
+   USER_DATE_CLASSES: 'user-date-num user-date-mark user-date-corner user-date-top user-date-bottom user-date-left user-date-right',
    init: function () {
       this.tbl= $('table.calendar');
       var d = new Date();
-      var year = d.getMonth() > 8 ? d.getFullYear() + 1 : d.getFullYear()
+      var year = d.getMonth() > 8 ? d.getFullYear() + 1 : d.getFullYear();
       this.initUI(year);
       this.renderCalendar(year);
    },
@@ -45,22 +46,24 @@ var calendar = {
       for(var c=1; c<=6; c++) {
          for(var r=1; r<=7; r++) {
             var cell=$('tr.r'+r+' td.m'+month+'.c'+c,this.tbl);
+            cell.removeClass('holiday shortday ' + this.USER_DATE_CLASSES).removeAttr('data-date');
             if (c === 1 && r < startDay) { // начало месяца
-               cell.removeClass('holiday shortday');
                cell.html('');
             }
             else if (date.getMonth() != month-1) { // конец месяца
-               cell.removeClass('holiday shortday');
                cell.html('');
             }
             else {
-               cell.removeClass('holiday shortday');
                cell.html(date.getDate());
+               cell.attr('data-date', date.getTime());
                if (this.isHoliday(date,holidays)) {
                   cell.addClass('holiday');
                }
                if (this.isShortday(date,holidays)) {
                   cell.addClass('shortday');
+               }
+               if (typeof userDates !== 'undefined' && typeof userDates.applyToCell === 'function') {
+                  userDates.applyToCell(cell, date);
                }
                var moonPhase=moonPhaseEndOfDay;
                date.setDate(date.getDate()+1);
@@ -81,6 +84,14 @@ var calendar = {
             }
          }
       }
+   },
+   applyUserDates: function () {
+      if (typeof userDates === 'undefined' || typeof userDates.applyToCell !== 'function') { return; }
+      var tbl = this.tbl || $('table.calendar');
+      $('td[data-date]', tbl).each(function () {
+         var cell = $(this);
+         userDates.applyToCell(cell, new Date(Number(cell.attr('data-date'))));
+      });
    },
    loadHolidays: function(year) {
       return $.Deferred(function(dfd) {

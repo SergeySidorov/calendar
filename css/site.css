@@ -1,6 +1,187 @@
 body {
    margin-top: 80px;
 }
+
+/* Пользовательские даты: поле в шапке слева от кнопок года */
+.ud-box {
+   position: relative;
+   display: inline-block;
+   vertical-align: middle;
+   margin-right: 8px;
+   text-align: left;
+}
+.ud-box textarea {
+   display: block;
+   width: 140px;
+   height: 30px;
+   padding: 4px 6px;
+   font-family: Consolas, Menlo, monospace;
+   font-size: 12px;
+   line-height: 18px;
+   color: #333;
+   background: #fff;
+   border: 1px solid #ccc;
+   border-radius: 3px;
+   resize: none;
+   overflow: hidden;
+   white-space: pre;
+   outline: none;
+   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+}
+.ud-box textarea:focus {
+   border-color: #66afe9;
+   box-shadow: 0 0 6px rgba(102, 175, 233, 0.6);
+}
+.ud-box.expanded textarea {
+   position: absolute;
+   top: 0;
+   right: 0;
+   width: 300px;
+   height: 160px;
+   overflow: auto;
+   white-space: pre-wrap;
+   z-index: 2000;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.ud-box textarea.ud-invalid {
+   border-color: #dc3545;
+}
+.ud-error {
+   display: none;
+   position: absolute;
+   top: 168px;
+   right: 0;
+   width: 300px;
+   z-index: 2000;
+   padding: 4px 6px;
+   font-size: 12px;
+   line-height: 15px;
+   color: #721c24;
+   background: #f8d7da;
+   border: 1px solid #f5c6cb;
+   border-radius: 3px;
+   word-break: break-word;
+}
+.ud-box.expanded .ud-error { display: block; }
+
+/* Маркеры пользовательских дат: номер в залитом кружке или треугольник в углу,
+   периоды — обводка по внешнему контуру (без внутренних линий) */
+td.user-date-top { border-top: 1px solid var(--uc, #0ea5e9); }
+td.user-date-bottom { border-bottom: 1px solid var(--uc, #0ea5e9); }
+td.user-date-left { border-left: 1px solid var(--uc, #0ea5e9); }
+td.user-date-right { border-right: 1px solid var(--uc, #0ea5e9); }
+td.user-date-mark::after {
+   content: "";
+   position: absolute;
+   top: 1px;
+   right: 1px;
+   width: 0;
+   height: 0;
+   border-top: 7px solid var(--uc, #0ea5e9);
+   border-left: 7px solid transparent;
+}
+td.user-date-num::after {
+   content: attr(data-notes);
+   position: absolute;
+   top: 0;
+   right: 1px;
+   min-width: 12px;
+   height: 12px;
+   padding: 0 2px;
+   box-sizing: border-box;
+   border-radius: 6px;
+   background: var(--uc, #0ea5e9);
+   color: #fff;
+   font-size: 8px;
+   line-height: 12px;
+   font-weight: 700;
+   text-align: center;
+   white-space: nowrap;
+   -webkit-print-color-adjust: exact;
+   print-color-adjust: exact;
+}
+/* У периода сноска — залитый уголок в левом верхнем углу, примыкает к обводке
+   (у одиночной даты — кружок справа вверху) */
+td.user-date-corner.user-date-num::after {
+   left: 0;
+   right: auto;
+   top: 0;
+   width: 16px;
+   height: 16px;
+   min-width: 0;
+   padding: 0 0 0 2px;
+   border-radius: 0;
+   background: var(--uc, #0ea5e9);
+   text-align: left;
+   font-size: 8px;
+   line-height: 9px;
+   -webkit-clip-path: polygon(0 0, 100% 0, 0 100%);
+   clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.calendar.a4 td.user-date-mark::after {
+   border-top-width: 9px;
+   border-left-width: 9px;
+}
+.calendar.a4 td.user-date-num::after {
+   top: 1px;
+   min-width: 16px;
+   height: 16px;
+   border-radius: 8px;
+   font-size: 11px;
+   line-height: 16px;
+}
+.calendar.a4 td.user-date-corner.user-date-num::after {
+   top: 0;
+   width: 22px;
+   height: 22px;
+   min-width: 0;
+   padding: 0 0 0 3px;
+   border-radius: 0;
+   font-size: 11px;
+   line-height: 12px;
+}
+
+/* Сноски под календарём: строкой друг за другом */
+.ud-notes {
+   width: fit-content;
+   max-width: 100%;
+   margin: 10px auto 0;
+   font-family: monospace;
+   font-size: 12px;
+   line-height: 1.6;
+   color: #222;
+   text-align: left;
+}
+.ud-note {
+   display: inline-block;
+   max-width: 100%;
+   margin-right: 16px;
+   vertical-align: top;
+}
+.ud-note-date {
+   white-space: nowrap;
+}
+.ud-note-text {
+   white-space: normal;
+}
+.ud-note-num {
+   display: inline-block;
+   min-width: 14px;
+   height: 14px;
+   padding: 0 3px;
+   box-sizing: border-box;
+   margin-right: 4px;
+   border-radius: 7px;
+   background: #0ea5e9;
+   color: #fff;
+   font-size: 9px;
+   line-height: 14px;
+   font-weight: 700;
+   text-align: center;
+   -webkit-print-color-adjust: exact;
+   print-color-adjust: exact;
+}
+
 .calendar {
    font-size: 16px;
    margin: 0 auto;
@@ -209,5 +390,50 @@ span.legend span {
    .calendar.a4 .moon-last {
       width: 2.3mm;
       border-radius: 5.6mm 0 0 5.6mm;
+   }
+   td.user-date-num::after {
+      min-width: 2.4mm;
+      height: 2.4mm;
+      padding: 0 0.5mm;
+      border-radius: 1.2mm;
+      font-size: 1.6mm;
+      line-height: 2.4mm;
+   }
+   .calendar.a4 td.user-date-num::after {
+      top: 0;
+      min-width: 3.2mm;
+      height: 3.2mm;
+      padding: 0 0.6mm;
+      border-radius: 1.6mm;
+      font-size: 2.2mm;
+      line-height: 3.2mm;
+   }
+   td.user-date-corner.user-date-num::after {
+      width: 3.2mm;
+      height: 3.2mm;
+      min-width: 0;
+      padding: 0 0 0 0.5mm;
+      border-radius: 0;
+      font-size: 1.6mm;
+      line-height: 1.8mm;
+   }
+   .calendar.a4 td.user-date-corner.user-date-num::after {
+      width: 4.4mm;
+      height: 4.4mm;
+      min-width: 0;
+      padding: 0 0 0 0.7mm;
+      border-radius: 0;
+      font-size: 2.2mm;
+      line-height: 2.5mm;
+   }
+   .ud-notes {
+      font-size: 3mm;
+      line-height: 4.1mm;
+      /* по ширине печатной таблицы: 19 колонок × 7,1 мм, с запасом */
+      max-width: 133.9mm !important;
+   }
+   .ud-notes.ud-a4 {
+      /* A4: 19 колонок × 9,6 мм, с запасом */
+      max-width: 181.4mm !important;
    }
 }

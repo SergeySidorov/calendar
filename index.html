@@ -23,6 +23,10 @@
             </div>
             <div id="navbar" class="navbar-collapse collapse">
                <form class="navbar-form navbar-right">
+                  <div class="ud-box" id="user-dates-box">
+                     <textarea id="ud-text" rows="1" placeholder="даты и подписи…" spellcheck="false" autocomplete="off" aria-label="Пользовательские даты" title="Формат: одна запись на строку — дата и подпись, например: «8.3 День рождения», «1.7-14.7 отпуск», «5июн-20июл каникулы», «5-10авг фестиваль», «10 янв Новый год». Год не указывается — даты ежегодные."></textarea>
+                     <div id="ud-error" class="ud-error"></div>
+                  </div>
                   <div id="year-list" class="btn-group" role="group" data-toggle="buttons">
                   </div>
                   <div class="btn-group" role="group" data-toggle="buttons">
@@ -663,13 +667,15 @@
                         <span class="legend"><span class="holiday">99</span>Выходной день</span>
                         <span class="legend"><span class="shortday">99</span>Короткий день</span>
                      </td></tr>
-               </table>
-            </div>
-         </div>
-      </div>
+                </table>
+                <div id="ud-notes" class="ud-notes" aria-label="Сноски к пользовательским датам"></div>
+             </div>
+          </div>
+       </div>
       <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
       <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
       <script src="js/suncalc.js"></script>
       <script src="js/calendar.js"></script>
+      <script src="js/user-dates.js"></script>
    </body>
 </html>
